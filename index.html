@@ -7,7 +7,65 @@
     <link rel="stylesheet" href="./css/styles.css">
 </head>
 <body>
-    
-    <link rel="script" href="./js/Weather App Interface Script.js">
+    <div class="container">
+        <section>
+            <div class="search">
+                <h4>today's weather</h4>
+                <div class="form-row">
+                    <div class="input-group">
+                    <input
+                        id="cityInput"
+                        type="text"
+                        placeholder="type your location here..."
+                        autocomplete="off"/>
+                    <button id="searchBtn" type="button">go</button>
+                    </div>
+                </div>
+                <p id="statusMessage">status</p>
+            </div>
+
+            <div id="weatherCard" class="basicStats">
+                <div class="cityCondition">
+                    <div>
+                        <h3 id="cityName">city name</h3>
+                        <p id="conditionText">condition</p>
+                    </div>
+                    <p id="weatherIcon"></p> <!--emoji icon-->
+                </div>
+                <div class="temps">
+                    <div>
+                        <h4 id="temperature">00</h4>
+                        <p>temp</p>
+                    </div>
+                    <div>
+                        <h4 id="feelsLike">00</h4>
+                        <p>feels like</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="otherStats">
+            <div class="humidity">
+                <p>humidity</p>
+                <h3 id="humidityValue">00</h3>
+            </div>
+            <div class="dewPoint">
+                <p>dew point</p>
+                <h3 id="dewPointValue">00</h3>
+            </div>
+            <div class="windSpeed">
+                <p>wind speed</p>
+                <h3 id="windValue">00</h3>
+                <p>mph</p>
+            </div>
+            <div class="windDirection">
+                <p>wind<br>direction</p>
+                <h3 id="windDirection">00</h3>
+            </div>
+        </section>
+    </div>
+
+    <script src="./js/Weather App Interface Script.js"></script>
 </body>
 </html>

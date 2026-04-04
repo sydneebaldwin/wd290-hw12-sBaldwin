@@ -3,3 +3,199 @@
     padding: 0;
     box-sizing: border-box;
 }
+
+.container {
+    display: flex;
+    flex-flow: row nowrap;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    gap: 2rem;
+    background: radial-gradient(50% 50% at 50% 50%, #FFF1E1 0%, #FC9F52 50%, #B3C2D9 100%);
+    font-family: monospace;
+    text-transform: uppercase;
+}
+
+section:first-of-type {
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 2rem;
+}
+
+.search {
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 1rem;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+
+    border-radius: 28px;
+    background: #7E7E7E;
+    box-shadow: -6px 6px 4px 0 rgba(0, 0, 0, 0.25);
+    width: 553px;
+    height: 251px;
+}
+
+.basicStats {
+    border-radius: 28px;
+    background: #EBEBEB;
+    box-shadow: -6px 6px 4px 0 rgba(0, 0, 0, 0.25);
+    width: 553px;
+    height: 368px;
+
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 1rem;
+    justify-content: center;
+    padding: 2rem;
+}
+
+.temps {
+    display: flex;
+    flex-flow: row nowrap;
+    align-items: center;
+    justify-content: center;
+    gap: 3rem;
+    text-align: center;
+}
+
+.otherStats {
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 1rem;
+    align-items: center;
+    justify-content: center;
+}
+
+.otherStats > div {
+    border-radius: 28px;
+    box-shadow: -6px 6px 4px 0 rgba(0, 0, 0, 0.25);
+    width: 146px;
+    height: 146px;
+
+    display: flex;
+    flex-flow: column nowrap;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem;
+}
+
+.otherStats p {
+    font-size: 19px;
+    letter-spacing: -0.95px;
+    text-align: center;
+}
+
+.otherStats h3 {
+    font-size: 55px;
+    letter-spacing: -3.05px;
+}
+
+.humidity {
+    background-color: #EBEBEB;
+    color: #A0A0A0;
+}
+
+.dewPoint {
+    background-color: #D1D1D1;
+    color: #7E7E7E;
+}
+
+.windSpeed {
+    background-color: #a0a0a0;
+    color: #ebebeb;
+}
+
+.windDirection {
+    background-color: #7e7e7e;
+    color: #d1d1d1;
+}
+
+
+
+.search h4 {
+    color: #D1D1D1;
+    font-size: 30px;
+    letter-spacing: -1.5px;
+    text-align: center;
+}
+
+input {
+    border-radius: 30.5px;
+    border: 3px solid #D1D1D1;
+    background: #EBEBEB;
+    width: 396px;
+    height: 61px;
+}
+
+input::placeholder {
+    color: #d1d1d1;
+}
+
+input[type=text] {
+    color: #7e7e7e;
+    padding: 1rem;
+    font-size: 1rem;
+    text-transform: uppercase;
+    font-family: monospace;
+}
+
+button {
+    border-radius: 30.5px;
+    background: #D1D1D1;
+    color: #7E7E7E;
+    font-size: 20px;
+    border: none;
+    text-transform: uppercase;
+    padding: 0.75rem;
+    font-family: monospace;
+}
+
+.search p {
+    border-radius: 20.5px;
+    padding: 0.5rem 1.25rem;
+    color: #d1d1d1;
+    border: solid 3px #d1d1d1;
+    font-size: 18px;
+    letter-spacing: -1.1px;
+}
+
+.cityCondition {
+    display: flex;
+    flex-flow: row nowrap;
+    justify-content: center;
+    gap: 2rem;
+    align-items: center;
+    border-radius: 30.5px;
+    background: #A0A0A0;
+    padding: 1rem 2rem;
+}
+
+#cityName {
+    color: #EBEBEB;
+    font-size: 26px;
+    letter-spacing: -2.068px;
+}
+
+#conditionText {
+    color: #EBEBEB;
+    font-size: 20px;
+}
+
+#weatherIcon {
+    font-size: 50px;
+}
+
+.temps h4 {
+    color: #A0A0A0;
+    font-size: 70px;
+    letter-spacing: -5.066px;
+}
+
+.temps p {
+    color: #A0A0A0;
+    font-size: 20px;
+    letter-spacing: -1.5px;
+}
+

@@ -65,8 +65,12 @@ const feelsLike = document.getElementById("feelsLike");
 const humidityValue = document.getElementById("humidityValue");
 // Shows humidity percentage
 
+const dewPointValue = document.getElementById("dewPointValue");
+
 const windValue = document.getElementById("windValue");
 // Shows current wind speed
+
+const windDirection = document.getElementById("windDirection");
 
 
 // ------------------------------------------------------------
@@ -270,7 +274,7 @@ async function getWeather() {
   // Why this matters:
   // Without feedback, users may think the app is broken.
   // --------------------------------------------------------
-  setStatus("Loading weather data...");
+  setStatus("Loading");
   hideCard();
 
   try {
@@ -340,7 +344,7 @@ async function getWeather() {
     // ------------------------------------------------------
     const weatherUrl =
       `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}` +
-      `&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m` +
+      `&hourly=dew_point_2m&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,wind_direction_10m` +
       `&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=auto`;
 
     console.log("Weather URL:", weatherUrl);
@@ -363,16 +367,17 @@ async function getWeather() {
     }
 
     console.log("Current weather object:", weatherData.current);
+    console.log("Hourly weather object:", weatherData.hourly);
 
     // ------------------------------------------------------
     // STEP E: RENDER THE DATA
     // ------------------------------------------------------
     // Once we know the data is valid, we pass only what we need to renderWeather()
     // ------------------------------------------------------
-    renderWeather(name, country, weatherData.current);
+    renderWeather(name, country, weatherData.current, weatherData.hourly);
 
     // Show a success message after rendering
-    setStatus("Weather loaded successfully.", "success");
+    setStatus("success", "success");
   } catch (error) {
     // ------------------------------------------------------
     // STEP F: HANDLE ERRORS
@@ -404,7 +409,7 @@ async function getWeather() {
 // - "getting data" and "displaying data" are related but different jobs
 // ------------------------------------------------------------
 
-function renderWeather(name, country, current) {
+function renderWeather(name, country, current, hourly) {
   console.log("Rendering weather for:", name, country);
   console.log("Current weather passed into renderWeather:", current);
 
@@ -419,10 +424,23 @@ function renderWeather(name, country, current) {
   // Math.round() makes the temperature look cleaner
   // Example: 72.6 becomes 73
   temperature.textContent = `${Math.round(current.temperature_2m)}°F`;
-  feelsLike.textContent = `Feels like ${Math.round(current.apparent_temperature)}°F`;
+  feelsLike.textContent = `${Math.round(current.apparent_temperature)}°F`;
 
   humidityValue.textContent = `${current.relative_humidity_2m}%`;
-  windValue.textContent = `${Math.round(current.wind_speed_10m)} mph`;
+  windValue.textContent = `${Math.round(current.wind_speed_10m)}`;
+  windDirection.textContent = `${current.wind_direction_10m}º`
+
+    console.log("current time:", current.time);
+
+    const time = current.time.substring(0, 14)+"00";
+
+    for (let i = 0; i < hourly.time.length; i++) {
+    if (hourly.time[i] === time) {
+      console.log(i, hourly.time[i], time);
+      console.log(hourly.dew_point_2m[i]);
+      dewPointValue.textContent = `${Math.round(hourly.dew_point_2m[i])}º`
+    }
+    }
 
   // Log what the user should now see
   console.log("Updated DOM values:");
@@ -436,8 +454,6 @@ function renderWeather(name, country, current) {
   // Finally show the card after data is ready
   showCard();
 }
-
-
 // ------------------------------------------------------------
 // EOF
 // ------------------------------------------------------------
@@ -454,3 +470,4 @@ function renderWeather(name, country, current) {
 // The core mental model:
 // Input -> Fetch -> Data -> DOM -> Feedback
 // ------------------------------------------------------------
+
